@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Security Rule Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b 40%, #0f172a);
+            color: #1e293b;
+        }
+
+        header {
+            padding: 24px 40px;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            margin-bottom: 35px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: #0f172a;
+            color: white;
+            padding: 14px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        table td {
+            padding: 14px;
+            font-size: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table tr:hover { background: #f1f5f9; }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #64748b, #475569);
+            color: white;
+            margin-right: 6px;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(100,116,139,0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220,38,38,0.4);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .toggle input { width: 18px; height: 18px; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Payment Security Rule Configuration — Admin Control Center
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Create / Edit Rule</h2>
+        <div class="grid">
+            <div>
+                <label>Rule Name</label>
+                <input type="text" placeholder="e.g. Sliding Window > 4 Days" />
+            </div>
+            <div>
+                <label>Min Schedule Days</label>
+                <input type="number" placeholder="4" />
+            </div>
+            <div>
+                <label>Max Schedule Days</label>
+                <input type="number" placeholder="999" />
+            </div>
+            <div>
+                <label>Trigger Offset Days</label>
+                <input type="number" placeholder="-1" />
+            </div>
+            <div>
+                <label>Schedule Day From</label>
+                <input type="number" placeholder="2" />
+            </div>
+            <div>
+                <label>Schedule Day To</label>
+                <input type="number" placeholder="999" />
+            </div>
+            <div>
+                <label>Percentage (%)</label>
+                <input type="number" placeholder="100" />
+            </div>
+            <div>
+                <label>Payment Type</label>
+                <select>
+                    <option>INITIAL_MARGIN</option>
+                    <option>FUNDS_PAYIN</option>
+                </select>
+            </div>
+            <div>
+                <label>Transaction Type</label>
+                <select>
+                    <option>DEBIT</option>
+                    <option>CREDIT</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="toggle">
+            <input type="checkbox" checked />
+            <label style="margin:0; text-transform:none; letter-spacing:0;">Active Rule</label>
+        </div>
+
+        <br />
+        <button class="btn btn-primary">Save Rule</button>
+    </div>
+
+    <div class="card">
+        <h2>Existing Rules</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rule Name</th>
+                    <th>Schedule Range</th>
+                    <th>Offset</th>
+                    <th>Day Range</th>
+                    <th>%</th>
+                    <th>Payment Type</th>
+                    <th>Txn Type</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1 Day - Initial Margin</td>
+                    <td>1 - 1</td>
+                    <td>-3</td>
+                    <td>1 - 1</td>
+                    <td>300%</td>
+                    <td>INITIAL_MARGIN</td>
+                    <td>DEBIT</td>
+                    <td><span class="badge badge-active">Active</span></td>
+                    <td>
+                        <button class="btn btn-secondary">Edit</button>
+                        <button class="btn btn-danger">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Sliding Window &gt; 4 Days</td>
+                    <td>4 - 999</td>
+                    <td>-1</td>
+                    <td>2 - 999</td>
+                    <td>100%</td>
+                    <td>FUNDS_PAYIN</td>
+                    <td>DEBIT</td>
+                    <td><span class="badge badge-active">Active</span></td>
+                    <td>
+                        <button class="btn btn-secondary">Edit</button>
+                        <button class="btn btn-danger">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    High-level visual prototype for configurable Payment Security rule engine.
+</footer>
+
+</body>
+</html>
